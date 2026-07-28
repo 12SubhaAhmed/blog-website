@@ -65,11 +65,6 @@ export default function BlogCard({ article }: { article: Article }) {
           </h3>
         </Link>
 
-        {/* Description */}
-        <p className="mt-4 line-clamp-3 text-sm leading-7 text-gray-500">
-          {description}
-        </p>
-
         {/* Divider */}
         <div className="my-6 h-px bg-gray-100" />
 

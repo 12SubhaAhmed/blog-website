@@ -12,7 +12,6 @@ interface BlogContentProps {
 const components = {
   types: {
     image: ({ value }: any) => {
-      // Agar image asset nahi hai to kuch render mat karo
       if (!value?.asset) return null;
 
       return (
@@ -20,13 +19,51 @@ const components = {
           <Image
             src={urlFor(value).url()}
             alt={value.alt || "Blog Image"}
-            width={900}
+            width={600}
             height={600}
             className="w-full rounded-2xl object-cover"
           />
         </div>
       );
     },
+  },
+  block: {
+    h1: ({ children }: any) => (
+      <h1 className="text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight my-8">
+        {children}
+      </h1>
+    ),
+    h2: ({ children }: any) => (
+      <h2 className="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight mt-12 mb-6 border-l-4 border-blue-600 pl-4">
+        {children}
+      </h2>
+    ),
+    h3: ({ children }: any) => (
+      <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mt-8 mb-4">
+        {children}
+      </h3>
+    ),
+    normal: ({ children }: any) => (
+      <p className="text-gray-700 text-lg leading-relaxed mb-6">
+        {children}
+      </p>
+    ),
+  },
+  list: {
+    bullet: ({ children }: any) => (
+      <ul className="list-disc pl-6 my-6 space-y-2 text-gray-700 text-lg">
+        {children}
+      </ul>
+    ),
+    number: ({ children }: any) => (
+      <ol className="list-decimal pl-6 my-6 space-y-2 text-gray-700 text-lg">
+        {children}
+      </ol>
+    ),
+  },
+  listItem: {
+    bullet: ({ children }: any) => <li>{children}</li>,
+    number: ({ children }: any) => <li>{children}</li>,
   },
 };
 
@@ -39,53 +76,8 @@ export default function BlogContent({ article }: BlogContentProps) {
       transition={{ duration: 0.7 }}
       className="rounded-3xl border border-gray-100 bg-white p-8 text-gray-800 shadow-sm lg:p-12"
     >
-      <div
-        className="
-          prose prose-lg lg:prose-lg max-w-none
-
-          prose-headings:font-black
-          prose-headings:tracking-tight
-          prose-headings:text-gray-900
-
-          prose-h2:mt-14
-          prose-h2:mb-6
-          prose-h2:text-3xl
-
-          prose-h3:mt-10
-          prose-h3:mb-5
-          prose-h3:text-2xl
-
-          prose-p:mb-6
-          prose-p:leading-9
-          prose-p:text-gray-900
-
-          prose-a:text-blue-600
-          prose-a:no-underline
-          hover:prose-a:underline
-
-          prose-strong:text-black
-
-          prose-ul:my-6
-          prose-li:my-2
-
-          prose-blockquote:rounded-r-xl
-          prose-blockquote:border-l-4
-          prose-blockquote:border-blue-600
-          prose-blockquote:bg-blue-50
-          prose-blockquote:px-6
-          prose-blockquote:py-4
-          prose-blockquote:not-italic
-
-          prose-table:border
-          prose-table:border-gray-200
-
-          prose-th:bg-gray-100
-          prose-th:p-3
-
-          prose-td:p-3
-        "
-      >
-        {article.content ? (
+      <div>
+        {article?.content ? (
           <PortableText
             value={article.content}
             components={components}

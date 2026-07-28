@@ -1,7 +1,8 @@
 "use client";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { FiArrowUpRight, FiCalendar, FiClock, FiUser } from "react-icons/fi";
+import { FiCalendar, FiClock, FiUser } from "react-icons/fi";
 import { urlFor } from "@/sanity/lib/image";
 
 interface BlogHeroProps {
@@ -9,14 +10,13 @@ interface BlogHeroProps {
 }
 
 export default function BlogHero({ article }: BlogHeroProps) {
-  const formattedDate = new Date(article._createdAt).toLocaleDateString(
-    "en-US",
-    {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }
-  );
+  const formattedDate = article?._createdAt
+    ? new Date(article._createdAt).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : "";
 
   return (
     <section className="max-w-6xl mx-auto px-6 lg:px-8 pt-10 pb-12">
@@ -28,7 +28,7 @@ export default function BlogHero({ article }: BlogHeroProps) {
         transition={{ duration: 0.5 }}
       >
         <span className="inline-flex bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
-          {article.category || "General"}
+          {article?.category || "General"}
         </span>
       </motion.div>
 
@@ -39,7 +39,7 @@ export default function BlogHero({ article }: BlogHeroProps) {
         transition={{ delay: 0.15, duration: 0.6 }}
         className="mt-6 text-3xl md:text-5xl lg:text-4xl font-black leading-tight text-gray-900 max-w-5xl"
       >
-        {article.title}
+        {article?.title}
       </motion.h1>
 
       {/* Meta */}
@@ -77,28 +77,27 @@ export default function BlogHero({ article }: BlogHeroProps) {
         </div>
 
         <span className="font-bold text-gray-800">
-          {article.rating || "4.8"} / 5
+          {article?.rating || "4.8"} / 5
         </span>
       </motion.div>
 
-      {/* Featured Image */}
-      {article.mainImage && (
+      {/* Featured Image - High Quality Responsive Fix */}
+      {article?.mainImage && (
         <motion.div
           initial={{ opacity: 0, y: 45 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="mt-10 overflow-hidden rounded-[30px] shadow-2xl"
+          className="relative mt-10 w-full aspect-video overflow-hidden rounded-[30px] shadow-2xl bg-gray-100"
         >
           <Image
-            src={urlFor(article.mainImage).url()}
-            alt={article.title}
-            width={1400}
-            height={800}
+            src={urlFor(article.mainImage).width(1920).quality(90).url()}
+            alt={article.title || "Blog Cover Image"}
+            fill
             priority
-            className="w-full h-70 md:h-112.5 lg:h-140 object-cover transition duration-700 hover:scale-105"
-          /> 
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
+            className="object-cover transition-transform duration-700 hover:scale-105"
+          />
         </motion.div>
-        
       )}
     </section>
   );
